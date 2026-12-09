@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 12 — API · DELETE | Programação Web Back-end</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/comum.css?v=1">
+<link rel="stylesheet" href="deck/crud.css?v=1">
+<link rel="stylesheet" href="deck/api.css?v=1">
+<style>
+  #fluxo .nos { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(var(--n),1fr); gap:14px }
+  .no { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:16px 12px; text-align:center; min-height:190px; box-sizing:border-box; transition:.35s var(--mola); opacity:.35 }
+  .no .em { font-size:46px } .no b { display:block; font:800 20px/1.25 var(--txt); margin:8px 0 6px } .no code { font:700 16px var(--mono); color:var(--acento) }
+  .no.vi { opacity:1 } .no.at { opacity:1; transform:translateY(-12px) scale(1.05); outline:4px solid var(--acento) }
+  #fluxo .trilho { left:96px; top:490px; width:1408px; height:10px; background:var(--linha); border-radius:5px }
+  #fluxo .trilho b { position:absolute; left:0; top:0; height:100%; width:0; background:var(--acento); border-radius:5px; transition:width .5s var(--ease) }
+  #fluxo .ex { left:96px; top:540px; width:1408px; min-height:150px; background:var(--tinta); color:#fff; border-radius:22px; padding:24px 32px; box-sizing:border-box; font:500 28px/1.45 var(--txt) }
+  #fluxo .ex b { color:#FFC978 } #fluxo .ex code { font:700 24px var(--mono); color:#9FE3A8 }
+  #fluxo .bt { left:96px; top:730px; display:flex; gap:12px }
+  #comp .cx2 { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:24px }
+  .fb { background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:24px; box-sizing:border-box }
+  .fb h3 { font:400 40px/1 var(--tit); margin:0 0 8px; color:var(--c) } .fb p { font:500 22px/1.4 var(--txt); margin:0 0 12px }
+  .fb pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:14px; padding:16px; font:600 17px/1.5 var(--mono); white-space:pre-wrap; min-height:300px }
+  #comp .bt { left:96px; top:790px }
+  #pratica .passos { left:96px; top:280px; width:840px; display:grid; gap:12px }
+  #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
+  #pratica .foto { left:980px; top:280px; width:524px; height:393px }
+  /* JSON vivo */
+  #vivo .ta { left:96px; top:280px; width:640px; height:420px; font:600 24px/1.5 var(--mono); border:3px solid var(--linha); border-radius:20px; padding:20px; box-sizing:border-box; resize:none; outline:none; background:#fff; box-shadow:var(--sombra) }
+  #vivo .ta.ruim { border-color:var(--acento) }
+  #vivo .out { left:780px; top:280px; width:724px; min-height:420px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:22px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #vivo .out .g { color:#9FE3A8 } #vivo .out .r { color:#FF8A8F } #vivo .out .y { color:#FFC978 }
+  #vivo .bts { left:96px; top:730px; display:flex; gap:12px }
+  /* Status */
+  #status .cena { left:96px; top:290px; width:1408px; min-height:150px; background:var(--branco); border-radius:22px; box-shadow:var(--sombra); padding:26px 32px; box-sizing:border-box; font:600 32px/1.4 var(--txt) }
+  #status .cena small { display:block; font:700 18px var(--mono); color:var(--tinta2); margin-bottom:8px }
+  #status .ops { left:96px; top:480px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+  #status .ops button { all:unset; cursor:pointer; text-align:center; padding:22px 0; border-radius:18px; font:800 34px var(--mono); background:var(--branco); box-shadow:var(--sombra); border:4px solid transparent; transition:.2s var(--mola) }
+  #status .ops button small { display:block; font:700 17px var(--txt); color:var(--tinta2) }
+  #status .ops button:hover { transform:translateY(-4px) } #status .ops button.x { border-color:var(--acento); opacity:.5 } #status .ops button.ok { border-color:#128A4A; background:#E3F5EA }
+  #status .fb2 { left:96px; top:640px; width:1408px; font:600 28px/1.4 var(--txt) }
+  /* PUT montador */
+  #monta .esc { left:96px; top:280px; display:flex; gap:12px }
+  #monta .esc .btn.on { outline:4px solid var(--tinta); outline-offset:3px }
+  #monta .campos { left:96px; top:380px; width:600px; display:grid; gap:12px; background:var(--branco); border-radius:20px; padding:22px; box-sizing:border-box; box-shadow:var(--sombra) }
+  #monta .campos label { font:700 18px var(--txt) } #monta .campos input { font:600 22px var(--txt); padding:8px 12px; border:2px solid var(--linha); border-radius:10px; outline:none }
+  #monta .req { left:740px; top:280px; width:764px; min-height:480px; background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:24px; box-sizing:border-box; font:600 22px/1.6 var(--mono); white-space:pre-wrap }
+  #monta .req .m { color:#8FD3FF; font-weight:800 } #monta .req .u { background:#FFC978; color:#1E1F22; border-radius:6px; padding:0 6px } #monta .req .g { color:#9FE3A8 }
+  #crudok .grade4 { left:96px; top:300px; width:1408px }
+  #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
+</style>
+</head>
+<body data-titulo="Programação Web Back-end · Aula 12" data-tema="papel">
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 12 · API · DELETE</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>EXCLUINDO</span><span class="en destaque" style="--d:380">PELA API</span></h1>
+    <p class="sub en" style="--d:600">Um método só para apagar: <b>DELETE</b>.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+  </section>
+
+  <section class="slide quizslide" id="revisao" data-nome="Lembra da aula 11?">
+    <span class="qtag en">// LEMBRA DA AULA 11?</span>
+    <div class="qpergunta en" style="--d:100">Na aula 11, o que a API devolve<br>se o livro <span class="destaque">não existe</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#revisaoE"><button class="op"><span class="l">A</span>200 OK</button><button class="op"><span class="l">B</span>201 Created</button><button class="op"><span class="l">C</span>404 Not Found</button></div>
+    <div class="explica" id="revisaoE">Isso! E hoje o <b>DELETE</b> também confere antes de apagar. 🗑️</div>
+  </section>
+
+  <section class="slide" id="roteiro" data-nome="Roteiro">
+    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="grade4" style="left:96px;top:320px;width:1408px"><div class="card canto pop" style="--d:100"><div class="icw" data-ic="x"></div><h3>DELETE</h3><p>O método de apagar.</p></div><div class="card canto pop" style="--d:250"><div class="icw" data-ic="alvo"></div><h3>id na URL</h3><p>/livros/3</p></div><div class="card canto pop" style="--d:400"><div class="icw" data-ic="banco"></div><h3>DELETE FROM</h3><p>Com WHERE!</p></div><div class="card canto pop" style="--d:550"><div class="icw" data-ic="selo"></div><h3>CRUD da API</h3><p>Completo!</p></div></div>
+    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">⌨️ código completo digitado · 🎮 jogo do status · 🧪 Postman simulado com o banco</div>
+  </section>
+
+  <section class="slide" id="fluxo" data-nome="O caminho">
+    <header class="cab"><span class="cod">// 04 · o caminho</span><h2 class="tit enx">Do Postman até o DELETE</h2></header>
+    <div class="nos" style="--n:5"><div class="no"><div class="em">📮</div><b>Postman envia</b><code>DELETE /livros/3</code></div><div class="no"><div class="em">🔎</div><b>Existe?</b><code>SELECT 1 … WHERE</code></div><div class="no"><div class="em">🚫</div><b>Não achou?</b><code>404</code></div><div class="no"><div class="em">🗑️</div><b>Apaga</b><code>DELETE + commit</code></div><div class="no"><div class="em">✅</div><b>Responde</b><code>200 + JSON</code></div></div>
+    <div class="trilho"><b id="fT"></b></div>
+    <div class="ex" id="fE"></div>
+    <div class="bt" data-sem-clique><button class="btn sec" id="fA">◀</button><button class="btn" id="fB">▶ próximo passo</button></div>
+  </section>
+
+  <section class="slide" id="comp" data-nome="Site × API">
+    <header class="cab"><span class="cod">// 05 · aula 8 × API</span><h2 class="tit enx">A mesma exclusão, dois jeitos</h2></header>
+    <div class="cx2" data-sem-clique>
+      <div class="fb" style="--c:#2F6FB5"><h3>🌐 Site (aula 8)</h3><p>HTML só tem GET e POST: usamos um <b>form com POST</b>.</p><pre id="cA"></pre></div>
+      <div class="fb" style="--c:#D7141D"><h3>🔌 API (hoje)</h3><p>Na API usamos o método certo: <b>DELETE</b>.</p><pre id="cB"></pre></div>
+    </div>
+    <div class="bt" data-sem-clique><button class="btn" id="cGo">▶ excluir o livro 3</button></div>
+  </section>
+
+  <section class="slide dg" id="cod" data-nome="main.py · DELETE" data-ed="🐍 main.py · DELETE">
+    <header class="cab"><span class="cod">// 06 · main.py</span><h2 class="tit enx">A rota deletar_livro completa</h2></header>
+  </section>
+
+
+  <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
+    <h1 class="mega"><span class="en">DELETE sem</span> <span class="en destaque" style="--d:200">WHERE</span><br><span class="en" style="--d:400">apaga todos os livros.</span></h1>
+    <p class="sub en" style="--d:700">Na API é igual ao site: sempre <b>WHERE ID_LIVRO = ?</b>. 🎯</p>
+  </section>
+
+  <section class="slide" id="status" data-nome="Jogo do status">
+    <header class="cab"><span class="cod">// 08 · jogo do status</span><h2 class="tit enx">Qual código a API devolve?</h2></header>
+    <div class="cena" id="stC"></div>
+    <div class="ops" data-sem-clique><button data-s="200">200<small>OK</small></button><button data-s="201">201<small>Created</small></button><button data-s="400">400<small>Bad Request</small></button><button data-s="404">404<small>Not Found</small></button></div>
+    <div class="fb2" id="stF"></div>
+  </section>
+
+  <section class="slide quizslide" id="quiz2" data-nome="Quiz">
+    <span class="qtag en">// QUIZ</span>
+    <div class="qpergunta en" style="--d:100">O que vai no <span class="destaque">body</span><br>de um DELETE /livros/3?</div>
+    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#quiz2E"><button class="op"><span class="l">A</span>O livro inteiro em JSON</button><button class="op"><span class="l">B</span>Nada: o id já está na URL</button><button class="op"><span class="l">C</span>A senha do banco</button></div>
+    <div class="explica" id="quiz2E">Isso! O DELETE só precisa do <b>id</b>, que vai na URL. 🎯</div>
+  </section>
+
+  <section class="slide" id="sim" data-nome="Postman">
+    <header class="cab"><span class="cod">// 10 · testando a API</span><h2 class="tit enx">Exclua um livro pelo Postman</h2></header>
+  </section>
+
+  <section class="slide" id="crudok" data-nome="CRUD da API">
+    <header class="cab"><span class="cod">// crud completo</span><h2 class="tit enx">Sua API da biblioteca</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="caneta"></div><h3>Create</h3><p><code>POST /livros</code><br>201 Created</p></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="olho"></div><h3>Read</h3><p><code>GET /livros</code><br>200 OK</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="repete"></div><h3>Update</h3><p><code>PUT /livros/&lt;id&gt;</code><br>200 ou 404</p></div>
+      <div class="card canto pop" style="--d:550"><div class="icw" data-ic="x"></div><h3>Delete</h3><p><code>DELETE /livros/&lt;id&gt;</code><br>200 ou 404</p></div>
+    </div>
+    <div class="chip en" style="position:absolute;left:96px;top:700px;--d:700">🎉 o mesmo CRUD das aulas 5 a 8, agora em JSON para qualquer sistema usar</div>
+  </section>
+
+  <section class="slide" id="sim2" data-nome="Postman completo">
+    <header class="cab"><span class="cod">// bônus · todos os métodos</span><h2 class="tit enx">Teste o CRUD inteiro</h2></header>
+  </section>
+
+  <section class="slide" id="pratica" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
+    <div class="passos">
+      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>main.py</b><span>A rota <code>deletar_livro(id)</code> com <code>methods=['DELETE']</code>.</span></div></div>
+      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Postman</b><span>Método <b>DELETE</b>, URL <code>http://127.0.0.1:5000/livros/3</code>, sem body.</span></div></div>
+      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Teste</b><span>Faça GET depois: o livro sumiu? Repita o DELETE: dá <b>404</b>?</span></div></div>
+      <div class="item" data-s="4"><div class="bola" style="background:#EEE">4</div><div><b>Coleção</b><span>Salve no Postman uma coleção "Biblioteca" com os 4 pedidos.</span></div></div>
+      <div class="item" data-s="5"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>Use try/except com <code>con.rollback()</code>, como na aula 8.</span></div></div>
+    </div>
+    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/extra.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
+  </section>
+
+  <section class="slide" id="final" data-nome="Quiz final">
+    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <div class="barra-prog"><i id="fBar"></i></div>
+    <div class="qpergunta" id="fP"></div>
+    <div class="quiz" id="fQ" data-sem-clique></div>
+    <div class="rodape" data-sem-clique><div class="pts">Pontos: <b id="fPts">0</b></div><button class="btn sec" id="fProx" style="visibility:hidden">Próxima →</button></div>
+    <div class="resultado" id="fRes"><div class="mega destaque" id="fNota">5/5</div><p id="fMsg"></p><button class="btn" id="fDe" data-sem-clique>↺ Jogar de novo</button></div>
+  </section>
+
+  <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">O CRUD da API</span><br><span class="en destaque" style="--d:200" data-digita="está completo!" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:900">Próxima aula: <b>MVC</b> — organizar a biblioteca em config.py, models.py e view.py. 🗂️</p>
+  </section>
+
+</div>
+<script src="deck/crud.js?v=1"></script>
+<script src="deck/api.js?v=1"></script>
+<script src="deck/apicod.js?v=1"></script>
+<script>document.querySelectorAll("[data-ed]").forEach(s => s.insertAdjacentHTML("beforeend", editor(s.dataset.ed)));</script>
+<script src="deck/deck.js?v=2"></script>
+<script src="deck/comum.js?v=1"></script>
+<script>
+  digita("cod", "py", [...C5, [RUN, "Ligar", "<code>app.run</code> sempre no final. Pronto! 🎉"]], junta(C1sem, C2, C3, C4));
+
+  (() => {
+    const E = ["Método <b>DELETE</b> e o id na URL. <b>Sem body!</b>", "Confere se o livro 3 está no banco.", "<code>{\"error\": \"Livro não encontrado\"}, 404</code>.", "<code>DELETE FROM livros WHERE ID_LIVRO = ?</code> e <code>commit</code>. 💾", "\"Livro excluído com sucesso!\" e o id que saiu."];
+    const nos = document.querySelectorAll("#fluxo .no"); let i = -1;
+    const mostra = () => {
+      nos.forEach((n, k) => { n.classList.toggle("vi", k <= i); n.classList.toggle("at", k === i); });
+      $("fT").style.width = i < 0 ? "0" : ((i + 1) / nos.length * 100) + "%";
+      $("fE").innerHTML = i < 0 ? "Clique em <b>▶ próximo passo</b> para seguir o caminho. 🚶" : `<b>${i + 1}.</b> ${E[i]}`;
+      $("fB").textContent = i >= nos.length - 1 ? "↺ de novo" : "▶ próximo passo";
+      if (i === nos.length - 1) confete(...centro(nos[i]));
+    };
+    $("fB").onclick = e => { e.stopPropagation(); i = i >= nos.length - 1 ? -1 : i + 1; mostra(); };
+    $("fA").onclick = e => { e.stopPropagation(); if (i > -1) { i--; mostra(); } };
+    Deck.on("fluxo", { entra() { i = -1; mostra(); } });
+  })();
+
+  (() => {
+    const A = "<form action=\"/deletar/3\" method=\"post\">\n  <button>Deletar</button>\n</form>\n\nPOST /deletar/3\ntry: DELETE ... commit\nexcept: rollback\n\nflash('Livro excluído com sucesso!')\nreturn redirect(url_for('index'))", B = "DELETE /livros/3   (sem body)\n\nSELECT 1 FROM livros WHERE ID_LIVRO = ?\nDELETE FROM livros WHERE ID_LIVRO = ?\ncon.commit()\n\nreturn jsonify({\"message\": \"Livro excluído com sucesso!\",\n                \"id_livro\": 3})\n\n🤖 sem form, sem redirect";
+    const zera = () => { $("cA").textContent = "…"; $("cB").textContent = "…"; };
+    $("cGo").onclick = e => { e.stopPropagation(); $("cA").textContent = A; $("cB").textContent = B; [$("cA"), $("cB")].forEach((x, k) => x.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: k * 250, fill: "backwards" })); confete(...centro($("cB"))); };
+    Deck.on("comp", { entra: zera });
+  })();
+
+  (() => {
+    const R = [["DELETE /livros/3 e o livro saiu do banco.", "200", "<b>200 OK</b>: apagado com sucesso."], ["DELETE /livros/99, esse livro não existe.", "404", "<b>404</b>: não tem o que apagar."], ["POST /livros com o livro \"Duna\".", "201", "<b>201</b>: criou."], ["POST /livros com um título que já existe.", "400", "<b>400</b>: livro já cadastrado."], ["PUT /livros/2 atualizou o livro.", "200", "<b>200 OK</b>."]];
+    let i = 0, ac = 0, errou = false, trava = false;
+    const bts = document.querySelectorAll("#status .ops button");
+    const mostra = () => {
+      trava = false; errou = false; bts.forEach(b => b.className = "");
+      if (i >= R.length) { $("stC").innerHTML = `<small>resultado</small>🏆 ${ac}/${R.length} de primeira!`; $("stF").innerHTML = "Você já fala a língua dos status HTTP."; confete(...centro($("stC"))); return; }
+      $("stC").innerHTML = `<small>situação ${i + 1}/${R.length}</small>${R[i][0]}`; $("stF").innerHTML = "";
+    };
+    bts.forEach(b => b.onclick = e => {
+      e.stopPropagation(); if (trava || i >= R.length) return;
+      if (b.dataset.s === R[i][1]) { trava = true; if (!errou) ac++; b.className = "ok"; $("stF").innerHTML = "✅ " + R[i][2]; confete(...centro(b)); i++; setTimeout(mostra, 1800); }
+      else { errou = true; b.className = "x"; $("stF").innerHTML = "❌ Pense de novo: deu certo? criou algo? faltou algo? não achou?"; }
+    });
+    Deck.on("status", { entra() { i = 0; ac = 0; mostra(); } });
+  })();
+  postman("sim2", ["GET", "POST", "PUT", "DELETE"]);
+  postman("sim", ["GET", "DELETE"], { inicio: 1 });
+  quizFinal([["Qual método HTTP exclui um livro?", ["GET", "POST", "PUT", "DELETE"], 3], ["O DELETE /livros/3 precisa de body?", ["Sim, o livro inteiro", "Não, o id vai na URL", "Só o título", "Só o autor"], 1], ["Excluir um livro que não existe devolve…", ["200", "201", "400", "404"], 3], ["No site (aula 8), o Deletar usava…", ["form com POST", "método DELETE", "um link GET", "PUT"], 0], ["Qual linha de fato salva a exclusão?", ["cursor.close()", "con.commit()", "jsonify()", "fetchone()"], 1]], "Perfeito! O CRUD da API está completo 🏆");
+</script>
+</body>
+</html>
