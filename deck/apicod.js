@@ -34,3 +34,8 @@ var C5 = [
   ];
 var junta = (...ps) => ps.map(s => s.map(p => p[0]).join("")).join("");
 var RUN = C1[3][0], C1sem = C1.slice(0, 3);
+/* view.py depois do MVC (aula 10) */
+var V0 = [
+  ["from flask import Flask, jsonify, request\nfrom main import app, con  # Importando o app e a conexão do banco do main.py\nfrom models import listar_livros  # a função do Model\n\n", "Imports", ""],
+  ["@app.route('/livro', methods=['GET'])\ndef livro():\n    try:\n        livros_dic = listar_livros()  # o Model busca no banco\n        return jsonify(mensagem='Lista de Livros', livros=livros_dic)\n\n    except Exception as e:\n        return jsonify(mensagem=f\"Erro ao consultar o banco de dados: {e}\"), 500\n\n", "GET", ""]
+];
