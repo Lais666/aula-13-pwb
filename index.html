@@ -50,14 +50,6 @@
   #monta .req .m { color:#8FD3FF; font-weight:800 } #monta .req .u { background:#FFC978; color:#1E1F22; border-radius:6px; padding:0 6px } #monta .req .g { color:#9FE3A8 }
   #crudok .grade4 { left:96px; top:300px; width:1408px }
   #crudok .card code { font:800 22px var(--mono); color:var(--acento) }
-  /* projeto */
-  #projeto .lista2 { left:96px; top:270px; width:960px; display:grid; gap:10px }
-  .chk { display:flex; gap:16px; align-items:center; background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:14px 20px; cursor:pointer; font:600 22px/1.3 var(--txt); transition:.2s }
-  .chk .cx { width:34px; height:34px; flex:none; border:3px solid var(--tinta); border-radius:8px; display:grid; place-items:center; font:800 22px var(--txt) }
-  .chk.on { background:#E3F5EA } .chk.on .cx { background:#128A4A; border-color:#128A4A; color:#fff }
-  .chk small { display:block; font:500 17px var(--txt); color:var(--tinta2) }
-  #projeto .placar { left:1100px; top:270px; width:404px; background:var(--tinta); color:#fff; border-radius:22px; padding:28px; box-sizing:border-box; text-align:center }
-  #projeto .placar b { display:block; font:400 120px/1 var(--tit); color:#FFC978 } #projeto .placar .bar { height:14px; background:#444; border-radius:7px; margin:16px 0; overflow:hidden } #projeto .placar .bar i { display:block; height:100%; width:0; background:#9FE3A8; transition:width .4s }
 </style>
 </head>
 <body data-titulo="Programação Web Back-end · Aula 13" data-tema="papel">
@@ -144,23 +136,6 @@
   <section class="slide" id="sim2" data-nome="Postman completo">
     <header class="cab"><span class="cod">// bônus · todos os métodos</span><h2 class="tit enx">Teste o CRUD inteiro</h2></header>
   </section>
-  <section class="slide" id="projeto" data-nome="Projeto final">
-    <header class="cab"><span class="cod">// projeto final</span><h2 class="tit enx">Checklist da sua biblioteca</h2></header>
-    <div class="lista2" data-sem-clique>
-      <div class="chk"><div class="cx"></div><div>Banco Firebird com a tabela LIVROS<small>ID_LIVRO, TITULO, AUTOR, ANO_PUBLICACAO (aula 5)</small></div></div>
-      <div class="chk"><div class="cx"></div><div>Site: listar, cadastrar, editar e excluir<small>templates + styles.css + flash (aulas 5 a 8)</small></div></div>
-      <div class="chk"><div class="cx"></div><div>API: GET, POST, PUT e DELETE em JSON<small>só jsonify, com 200 / 201 / 400 / 404 (aulas 9 a 13)</small></div></div>
-      <div class="chk"><div class="cx"></div><div>Organizado em MVC<small>config.py · main.py · models.py · view.py (aula 10)</small></div></div>
-      <div class="chk"><div class="cx"></div><div>Testado no Postman<small>uma coleção "Biblioteca" com os 4 pedidos</small></div></div>
-      <div class="chk"><div class="cx"></div><div>Publicado no GitHub<small>git init · add · commit · push</small></div></div>
-    </div>
-    <div class="placar"><div>seu projeto</div><b id="pN">0/6</b><div class="bar"><i id="pB"></i></div><div id="pM">Clique em cada item que você já fez.</div></div>
-  </section>
-
-  <section class="slide dg" id="git" data-nome="Publicar no GitHub" data-ed="💻 terminal">
-    <header class="cab"><span class="cod">// publicando</span><h2 class="tit enx">Seu código no GitHub</h2></header>
-  </section>
-
 
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// mão na massa</span><h2 class="tit enx">Na sua API da biblioteca</h2></header>
@@ -184,8 +159,8 @@
   </section>
 
   <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
-    <h1 class="mega"><span class="en">Você fez uma biblioteca</span><br><span class="en destaque" style="--d:200" data-digita="de verdade! 🎓" data-atraso="600"></span></h1>
-    <p class="sub en" style="--d:900">Site + API + banco Firebird + MVC. Parabéns, turma! 👏</p>
+    <h1 class="mega"><span class="en">O CRUD da API</span><br><span class="en destaque" style="--d:200" data-digita="está completo! 🎉" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:900">Próxima aula: <b>CORS</b> — por que o navegador bloqueia a sua API? 🛡️</p>
   </section>
 
 </div>
@@ -237,26 +212,6 @@
     Deck.on("status", { entra() { i = 0; ac = 0; mostra(); } });
   })();
   postman("sim2", ["GET", "POST", "PUT", "DELETE"]);
-  digita("git", "py", [
-    ["# 1. Dentro da pasta do projeto\ncd biblioteca\ngit init\n\n", "Começar", "<code>git init</code> transforma a pasta num repositório Git."],
-    ["# 2. Separar e salvar uma versão\ngit add .\ngit commit -m \"Biblioteca: site + API + MVC\"\n\n", "Salvar a versão", "<code>add</code> escolhe os arquivos e <code>commit</code> salva uma \"foto\" do projeto."],
-    ["# 3. Ligar ao repositório criado no github.com\ngit branch -M main\ngit remote add origin https://github.com/SEU_USUARIO/biblioteca.git\n\n", "Ligar ao GitHub", "Crie o repositório no site do GitHub e copie o endereço dele."],
-    ["# 4. Enviar!\ngit push -u origin main\n", "Enviar", "Pronto: seu projeto está no GitHub para mostrar no portfólio! 🚀"]
-  ]);
-
-  // ===== projeto =====
-  (() => {
-    const cs = document.querySelectorAll("#projeto .chk");
-    const conta = () => {
-      const n = document.querySelectorAll("#projeto .chk.on").length;
-      $("pN").textContent = n + "/6"; $("pB").style.width = (n / 6 * 100) + "%";
-      $("pM").textContent = n === 6 ? "🎓 Projeto completo! Parabéns!" : n >= 3 ? "Quase lá! 💪" : "Clique em cada item que você já fez.";
-      if (n === 6) confete(...centro($("pN")));
-    };
-    cs.forEach(c => { c.querySelector(".cx").textContent = ""; c.onclick = e => { e.stopPropagation(); c.classList.toggle("on"); c.querySelector(".cx").textContent = c.classList.contains("on") ? "✓" : ""; conta(); }; });
-    Deck.on("projeto", { entra() { cs.forEach(c => { c.classList.remove("on"); c.querySelector(".cx").textContent = ""; }); conta(); } });
-  })();
-
 
   postman("sim", ["GET", "DELETE"], { inicio: 1 });
   quizFinal([["Qual método HTTP exclui um livro?", ["GET", "POST", "PUT", "DELETE"], 3], ["O DELETE /livros/3 precisa de body?", ["Sim, o livro inteiro", "Não, o id vai na URL", "Só o título", "Só o autor"], 1], ["Excluir um livro que não existe devolve…", ["200", "201", "400", "404"], 3], ["No site (aula 8), o Deletar usava…", ["form com POST", "método DELETE", "um link GET", "PUT"], 0], ["Qual linha de fato salva a exclusão?", ["cursor.close()", "con.commit()", "jsonify()", "fetchone()"], 1]], "Perfeito! O CRUD da API está completo 🏆");
