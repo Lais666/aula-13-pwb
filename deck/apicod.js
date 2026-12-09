@@ -6,7 +6,7 @@ var C1 = [
     ["if __name__ == '__main__':\n    app.run(debug=True)\n", "Ligar", "Pronto! Agora vamos colocar as rotas da API <b>antes</b> do <code>app.run</code>."]
   ];
 var C2 = [
-    ["@app.route('/livros', methods=['GET'])\ndef livro():\n    cur = con.cursor()\n", "A rota GET", "<b>GET /livros</b>: quem chamar recebe a lista de livros."],
+    ["@app.route('/livro', methods=['GET'])\ndef livro():\n    cur = con.cursor()\n", "A rota GET", "<b>GET /livro</b>: quem chamar recebe a lista de livros."],
     ["    cur.execute(\"SELECT id_livro, titulo, autor, ano_publicacao FROM livros\")\n    livros = cur.fetchall()\n\n", "SELECT", "O mesmo SELECT da aula 5. <code>fetchall()</code> traz uma lista de <b>tuplas</b>."],
     ["    livros_dic = []\n    for livro in livros:\n        livros_dic.append({\n            'id_livro': livro[0],\n            'titulo': livro[1],\n            'autor': livro[2],\n            'ano_publicacao': livro[3]\n        })\n\n", "Tupla → dicionário", "Cada tupla vira um <b>dicionário</b> com nome em cada campo. Assim o JSON fica legível: <code>\"titulo\": \"Divergente\"</code>."],
     ["    return jsonify(mensagem='Lista de Livros', livros=livros_dic)\n\n", "jsonify", "Devolve o JSON: <code>{\"mensagem\": \"Lista de Livros\", \"livros\": [...]}</code>. 🎉"]

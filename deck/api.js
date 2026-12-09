@@ -24,7 +24,7 @@ function postman(id, metodos, op = {}) {
   const M = q(".pm-m"), U = q(".pm-url"), T = q(".pm-ta"), O = q(".pm-out"), S = q(".pm-st"), TB = q(".pm-tb"), SQL = q(".pm-sql");
   M.innerHTML = metodos.map(m => `<option>${m}</option>`).join("");
   let banco, mexeu = null, tipo = "";
-  const PADRAO = { GET: "/livros", POST: "/livros", PUT: "/livros/2", DELETE: "/livros/3" };
+  const PADRAO = { GET: "/livro", POST: "/livros", PUT: "/livros/2", DELETE: "/livros/3" };
   const BODY = op.body || { POST: { titulo: "Duna", autor: "Frank Herbert", ano_publicacao: 1965 }, PUT: { titulo: "Divergente", autor: "Veronica Roth", ano_publicacao: 2012 } };
   const pinta = () => {
     TB.innerHTML = banco.length ? banco.map(l => `<tr class="${l.id_livro === mexeu ? tipo : ""}"><td>${l.id_livro}</td><td>${esc(l.titulo)}</td><td>${esc(l.autor || "")}</td><td>${l.ano_publicacao ?? ""}</td></tr>`).join("") : '<tr><td colspan="4">(vazia)</td></tr>';
@@ -45,17 +45,18 @@ function postman(id, metodos, op = {}) {
     pinta();
   };
   const envia = () => {
-    const m = M.value, url = U.value.trim(), mt = url.match(/^\/livros(?:\/(\d+))?\/?$/);
+    const m = M.value, url = U.value.trim(), mt = url.match(/^\/(livros?)(?:\/(\d+))?\/?$/);
     mexeu = null; tipo = "";
     if (!mt) return mostra(404, { error: "Rota não existe: " + url }, ["-- o Flask não achou essa rota"]);
-    const idU = mt[1] ? +mt[1] : null;
+    if ((m === "GET") !== (mt[1] === "livro")) return mostra(404, { error: "Rota não existe: " + m + " " + url }, [m === "GET" ? "-- dica: a lista de livros é GET /livro" : "-- dica: " + m + " é em /livros"]);
+    const idU = mt[2] ? +mt[2] : null;
     let body = null;
     if (m === "POST" || m === "PUT") {
       try { body = JSON.parse(T.value); } catch (e) { return mostra(400, { error: "JSON inválido: confira aspas e vírgulas" }, ["-- request.get_json() não conseguiu ler"]); }
     }
     const achou = idU ? banco.find(l => l.id_livro === idU) : null;
     if (m === "GET") {
-      if (idU) return mostra(405, { error: "Nesta aula, o GET é só em /livros" }, []);
+      if (idU) return mostra(405, { error: "O GET da lista é em /livro (sem id)" }, []);
       return mostra(200, { mensagem: "Lista de Livros", livros: banco }, ["SELECT id_livro, titulo, autor, ano_publicacao FROM livros", "fetchall() → " + banco.length + " linha(s)"]);
     }
     if (m === "POST") {
